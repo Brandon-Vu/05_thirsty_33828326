@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Results — <%= shopName %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><%= shopName %></a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link <%= homeActive ? 'active' : '' %>" href="/">Home</a>
+        <a class="nav-link <%= aboutActive ? 'active' : '' %>" href="/about">About</a>
+        <a class="nav-link <%= searchActive ? 'active' : '' %>" href="/search">Search</a>
+        <a class="nav-link <%= registerActive ? 'active' : '' %>" href="/register">Register</a>
+        <a class="nav-link <%= surveyActive ? 'active' : '' %>" href="/survey">Survey</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1>Results</h1>
+    <section class="card">
+      <p>You searched for <strong><%= search_text || '(blank)' %></strong>
+         in <strong><%= category || '(any category)' %></strong>.</p>
+      <a class="btn btn-secondary" href="/search">Back to search</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <%= new Date().getFullYear() %> <%= shopName %>. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

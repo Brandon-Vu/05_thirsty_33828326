@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Survey — <%= shopName %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><%= shopName %></a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link <%= homeActive ? 'active' : '' %>" href="/">Home</a>
+        <a class="nav-link <%= aboutActive ? 'active' : '' %>" href="/about">About</a>
+        <a class="nav-link <%= searchActive ? 'active' : '' %>" href="/search">Search</a>
+        <a class="nav-link <%= registerActive ? 'active' : '' %>" href="/register">Register</a>
+        <a class="nav-link <%= surveyActive ? 'active' : '' %>" href="/survey">Survey</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1>Customer Survey</h1>
+    <form class="form card" method="POST" action="/survey_submitted">
+      <fieldset>
+        <legend>Your Details</legend>
+        <div class="grid">
+          <label>First name <input type="text" name="first" required></label>
+          <label>Surname <input type="text" name="last" required></label>
+          <label>Email <input type="email" name="email" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Questions</legend>
+        <label>Age
+          <input type="number" name="age" min="0" max="120" required>
+        </label>
+
+        <div class="choices">
+          <p>Which drinks category do you consume?</p>
+          <% productCategories.forEach(c => { %>
+            <label class="choice">
+              <input type="radio" name="drink_category" value="<%= c %>" required>
+              <span><%= c %></span>
+            </label>
+          <% }) %>
+        </div>
+
+        <label class="choice">
+          <input type="checkbox" name="is_student">
+          <span>Are you a student?</span>
+        </label>
+      </fieldset>
+
+      <button class="btn" type="submit">Submit survey</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <%= new Date().getFullYear() %> <%= shopName %>. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

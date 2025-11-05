@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Search — <%= shopName %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><%= shopName %></a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link <%= homeActive ? 'active' : '' %>" href="/">Home</a>
+        <a class="nav-link <%= aboutActive ? 'active' : '' %>" href="/about">About</a>
+        <a class="nav-link <%= searchActive ? 'active' : '' %>" href="/search">Search</a>
+        <a class="nav-link <%= registerActive ? 'active' : '' %>" href="/register">Register</a>
+        <a class="nav-link <%= surveyActive ? 'active' : '' %>" href="/survey">Survey</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1>Search</h1>
+    <form class="form card" action="/search_result" method="GET">
+      <div class="grid">
+        <label>Keyword
+          <input id="search_box" type="text" name="search_text" placeholder="e.g. Lemonade">
+        </label>
+        <label>Category
+          <select name="category">
+            <option value="">(any)</option>
+            <% productCategories.forEach(c => { %>
+              <option value="<%= c %>"><%= c %></option>
+            <% }) %>
+          </select>
+        </label>
+      </div>
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <%= new Date().getFullYear() %> <%= shopName %>. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
