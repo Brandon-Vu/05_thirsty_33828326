@@ -3,7 +3,7 @@ const router = express.Router();
 
 // Shared data 
 const shopData = {
-  shopName: 'The Thirsty Student',
+  shopName: 'The Parched People',
   productCategories: ['Beer', 'Wine', 'Soft Drinks', 'Hot Drinks'],
   shops: [
     { name: 'New Cross', manager: 'Soubhaan Aslam', address: '12 Deptford Rd, London' },
