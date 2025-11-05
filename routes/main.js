@@ -55,7 +55,7 @@ router.get('/survey', (req, res) => {
 
 router.post('/survey_results', (req, res) => {
   const { first, last, email, age, drink_category, is_student } = req.body;
-  res.render('survey_result.ejs', view({
+  res.render('survey_results.ejs', view({
     surveyActive: true,
     first,
     last,
